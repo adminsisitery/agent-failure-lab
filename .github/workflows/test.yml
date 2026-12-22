@@ -1,6 +1,7 @@
-name: Tests
+name: Code checks
 on:
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review, edited]
   push:
     branches: [main]
   workflow_dispatch:
@@ -9,6 +10,20 @@ permissions:
   contents: read
 
 jobs:
+  lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run lint
+
   test:
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -29,7 +44,7 @@ jobs:
           path: work/site
 
   deploy:
-    needs: test
+    needs: [lint, test]
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && github.repository == 'adminsisitery/agent-failure-lab'
     runs-on: ubuntu-latest
     timeout-minutes: 12

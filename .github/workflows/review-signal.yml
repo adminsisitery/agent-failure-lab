@@ -1,0 +1,13 @@
+name: PR review signal
+run-name: incident-${{ github.event.pull_request.number }}
+on:
+  pull_request_review:
+    types: [submitted, dismissed, edited]
+# A fork review event has no write permissions. Only wake the trusted metadata workflow.
+permissions: {}
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 1
+    steps:
+      - run: echo 'Refresh current review state from GitHub.'

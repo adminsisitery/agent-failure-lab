@@ -8,7 +8,7 @@
 
 点击执行轨迹中的任意一步，查看订单到底是什么时候写入的。改变超时次数，再用同样的输入验证修复效果。所有实验都在浏览器本地运行，无需 API Key，也不会发起真实交易。
 
-**欢迎并推荐用 AI 参与贡献。** [说说你的业务场景和遇到的问题](https://github.com/adminsisitery/agent-failure-lab/issues/new?template=scenario.md)，两句话就够了。可以直接用[贡献指南里的 AI 提示词](CONTRIBUTING.zh-CN.md)，也可以来[讨论区](https://github.com/adminsisitery/agent-failure-lab/discussions)聊聊。
+**欢迎并推荐用 AI 参与贡献。** [说说你的业务场景和遇到的问题](https://github.com/adminsisitery/agent-failure-lab/issues/new?template=scenario.md)，提 Issue 两句话就够了。每个 PR 都必须附上本人亲历的 Agent 线上故障、发现和排查过程及脱敏证据，由仓库所有者审核。可以直接用[贡献指南里的 AI 提示词](CONTRIBUTING.zh-CN.md)，也可以来[讨论区](https://github.com/adminsisitery/agent-failure-lab/discussions)聊聊。
 
 ![重复下单实验。修复前生成三个订单号，修复后只返回原订单。](docs/zh.gif)
 
@@ -34,6 +34,6 @@
 
 订单实验仅模拟单次运行内的顺序重试。生产服务还需要持久化、区分请求归属、检查请求内容，并用原子操作处理并发。循环实验设有独立上限，Token 数量为演示估算值。
 
-运行 `npm test` 验证每个实验的三档参数、双语输出结构和业务结果。运行 `npm run build` 检查并打包离线站点。PR 自动运行测试和构建，合入 `main` 后再次通过检查才会[自动部署](https://github.com/adminsisitery/agent-failure-lab/actions/workflows/test.yml)。案例请用虚构数据，移除私人日志和凭据。
+运行 `npm test` 验证每个实验的三档参数、双语输出结构和业务结果。运行 `npm run build` 检查并打包离线站点。提交 PR 前用 Node.js 24 运行 `npm ci --ignore-scripts`，再用 `npm run check` 完成静态检查、测试和构建。合入 `main` 后再次通过检查才会[自动部署](https://github.com/adminsisitery/agent-failure-lab/actions/workflows/test.yml)。实验用虚构数据，真实事故报告请先脱敏。
 
 [贡献指南](CONTRIBUTING.zh-CN.md) · [MIT 许可证](LICENSE)

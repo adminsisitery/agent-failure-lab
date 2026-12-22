@@ -8,7 +8,7 @@
 
 Step through five AI agent failures, change the inputs, and replay the same case with a fix. Everything runs locally in the browser. No API keys, dependencies, or real purchases.
 
-**AI-assisted contributions are welcome and encouraged.** [Tell us what you needed and what went wrong](https://github.com/adminsisitery/agent-failure-lab/issues/new?template=scenario.md). Two sentences are enough. See the [AI prompts and first PR walkthrough](CONTRIBUTING.md) or [join the discussion](https://github.com/adminsisitery/agent-failure-lab/discussions).
+**AI-assisted contributions are welcome and encouraged.** [Tell us what you needed and what went wrong](https://github.com/adminsisitery/agent-failure-lab/issues/new?template=scenario.md). Two sentences are enough for an Issue. Every PR needs a production agent incident you personally investigated, evidence for your diagnosis and owner review. See the [AI prompts and first PR walkthrough](CONTRIBUTING.md) or [join the discussion](https://github.com/adminsisitery/agent-failure-lab/discussions).
 
 ![Two lost replies turn one purchase into three orders. Retrying with a stable key keeps one order.](docs/en.gif)
 
@@ -40,6 +40,6 @@ The order example covers sequential retries within one run. A real service needs
 
 Run `npm test` to check both languages, three settings per lab and the expected side effects. The static app works from a subdirectory. Serve `index.html`, `styles.css`, `logo.svg`, `engine.js`, `art.js` and `lab.js` together.
 
-Run `npm run build` to check and package the offline site. PRs run tests and build the site. After merge, the same checks run on `main` before [deployment](https://github.com/adminsisitery/agent-failure-lab/actions/workflows/test.yml). Use fictional data and leave out private logs and credentials.
+Run `npm run build` to check and package the offline site. For PRs, use Node.js 24, run `npm ci --ignore-scripts` and then `npm run check` for lint, tests and the build. After merge, the same checks run on `main` before [deployment](https://github.com/adminsisitery/agent-failure-lab/actions/workflows/test.yml). Use fictional data in simulations and redact production evidence.
 
 [Contribution guide](CONTRIBUTING.md) · [MIT License](LICENSE)
