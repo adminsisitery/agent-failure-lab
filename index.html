@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="用五个交互实验复现并修复 AI Agent 故障。Reproduce and fix five AI agent failures in your browser.">
+  <title>Agent Failure Lab</title>
+  <link rel="icon" href="logo.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="engine.js"></script>
+  <script defer src="art.js"></script>
+  <script defer src="lab.js"></script>
+</head>
+<body>
+  <header><div class="wrap bar">
+    <div class="brand"><img src="logo.svg" alt="" width="36" height="36">Agent Failure Lab</div>
+    <div class="tools"><button id="guide"></button><button id="language"></button></div>
+  </div></header>
+  <main class="wrap">
+    <nav id="cases"></nav>
+    <div class="headline"><div><div id="topic"></div><h1></h1></div><div class="actions"><button id="challenge"></button><button class="primary" id="run"></button></div></div>
+    <div class="workspace">
+      <section class="playground">
+        <div class="stage">
+          <div id="request"></div>
+          <div id="scene"></div>
+          <div id="result" role="status"></div>
+        </div>
+        <div class="player">
+          <button id="restart"></button><button id="prev"></button><button id="play"></button><button id="next"></button>
+          <input type="range" id="seek" min="0" step="1"><span id="position"></span><button id="speed">1×</button>
+        </div>
+      </section>
+      <section class="trace"><div class="tracehead"><h2 id="logtitle"></h2><span id="status"></span></div><div id="events"></div></section>
+    </div>
+    <section class="repair">
+      <div class="diagnosis"><h2 id="why"></h2><p id="cause"></p><div id="tuning"></div></div>
+      <div class="patch"><div class="patchhead"><h2 id="strategy"></h2><button id="fix"></button></div><pre id="diff"></pre><div id="comparison"></div></div>
+    </section>
+    <footer><span id="note"></span><div class="links"><a href="https://github.com/adminsisitery/agent-failure-lab">GitHub ↗</a><a id="feedback" href="https://github.com/adminsisitery/agent-failure-lab/issues/new/choose"></a><button id="advance"></button></div></footer>
+  </main>
+  <dialog><button id="close">×</button><div id="instructions"></div></dialog>
+  <dialog id="quiz" aria-labelledby="question"><button id="dismiss">×</button><div id="quizBody"></div></dialog>
+  <noscript>Please enable JavaScript to run the lab.</noscript>
+</body></html>
