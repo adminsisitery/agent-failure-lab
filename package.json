@@ -5,6 +5,12 @@
   "license": "MIT",
   "homepage": "https://adminsisitery.github.io/agent-failure-lab/",
   "description": "Reproduce and fix five common AI agent failures in the browser.",
-  "scripts": { "start": "node server.mjs", "test": "node --test" },
-  "engines": { "node": ">=20" }
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test",
+    "build": "node scripts/build.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
 }

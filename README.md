@@ -2,11 +2,13 @@
 
 [简体中文](README.zh-CN.md) · **English**
 
-**[Open the lab](https://adminsisitery.github.io/agent-failure-lab/#orders/2/en)** · [Take the five-question quiz](https://adminsisitery.github.io/agent-failure-lab/#quiz/en) · [Suggest a scenario](https://github.com/adminsisitery/agent-failure-lab/issues/new?template=scenario.md)
+**[Open the lab](https://adminsisitery.github.io/agent-failure-lab/#orders/2/en)** · [Take the five-question quiz](https://adminsisitery.github.io/agent-failure-lab/#quiz/en) · [Share a failure (no code)](https://github.com/adminsisitery/agent-failure-lab/issues/new?template=scenario.md)
 
 **One pair of headphones. Three orders. Which call went wrong?**
 
 Step through five AI agent failures, change the inputs, and replay the same case with a fix. Everything runs locally in the browser. No API keys, dependencies, or real purchases.
+
+**AI-assisted contributions are welcome and encouraged.** [Tell us what you needed and what went wrong](https://github.com/adminsisitery/agent-failure-lab/issues/new?template=scenario.md). Two sentences are enough. See the [AI prompts and first PR walkthrough](CONTRIBUTING.md) or [join the discussion](https://github.com/adminsisitery/agent-failure-lab/discussions).
 
 ![Two lost replies turn one purchase into three orders. Retrying with a stable key keeps one order.](docs/en.gif)
 
@@ -38,6 +40,6 @@ The order example covers sequential retries within one run. A real service needs
 
 Run `npm test` to check both languages, three settings per lab and the expected side effects. The static app works from a subdirectory. Serve `index.html`, `styles.css`, `logo.svg`, `engine.js`, `art.js` and `lab.js` together.
 
-To propose a case, include a synthetic user request, the smallest failing trace, a single behavior change and a measurable result. Keep private logs and credentials out of examples.
+Run `npm run build` to check and package the offline site. PRs run tests and build the site. After merge, the same checks run on `main` before [deployment](https://github.com/adminsisitery/agent-failure-lab/actions/workflows/test.yml). Use fictional data and leave out private logs and credentials.
 
 [Contribution guide](CONTRIBUTING.md) · [MIT License](LICENSE)
