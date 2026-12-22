@@ -207,7 +207,12 @@ function showScore() {
   $('quizBody').innerHTML = `<div class="counter">${t('挑战完成','QUIZ COMPLETE')}</div>
     <h2 id="question" tabindex="-1">${score} ${t('题答对','correct')}</h2>
     <p>${t('选择一题，回放故障并验证修复。','Choose a lab to replay the failure and verify a fix.')}</p>
-    <div id="review">${questions.map((q,i)=>`<button data-lab="${ids.indexOf(q.id)}">${icon(answers[i]?'ok':'bad')}${labs[ids.indexOf(q.id)].name}${icon('arrow')}</button>`).join('')}</div>
+    <div id="review">${questions.map((q,i)=>{
+      const name = labs[ids.indexOf(q.id)].name;
+      const status = answers[i] ? t('答对','correct') : t('答错','incorrect');
+      const label = t(`${name}，${status}`, `${name}, ${status}`);
+      return `<button data-lab="${ids.indexOf(q.id)}" aria-label="${label}">${icon(answers[i]?'ok':'bad')}${name}${icon('arrow')}</button>`;
+    }).join('')}</div>
     <div class="quizActions"><button id="retryQuiz">${t('再试一次','Try again')}</button><button id="share">${t('复制挑战链接','Copy quiz link')}</button></div><div id="copyResult" role="status"></div>`;
   $('question').focus();
   $('retryQuiz').onclick = () => { answers=[]; showQuestion(); };
